@@ -7,19 +7,43 @@ config.colors = {
   cursor_border = 'orange'
 }
 
-if wezterm.target_triple:find('linux') then
-  config.font_size = 9.75
-  config.freetype_load_target = 'Light'
-  config.freetype_render_target = 'Light'
-  config.font = wezterm.font_with_fallback({
-    'Cozette',
-    { family = 'Symbols Nerd Font Mono', scale = 0.7 },
-  })
-else
-  config.font_size = 10.0
-  config.font = wezterm.font('MonoLisa Nerd Font Mono')
-  config.line_height = 1.2
+-- MonoLisa on hi-res screens; on low-res ones it blurs, so use the Cozette
+-- bitmap font there instead. The choice is made per window from its dpi:
+-- macOS reports 144 on Retina and 72 on regular screens, Linux usually 96.
+config.font_size = 10.0
+config.font = wezterm.font('MonoLisa Nerd Font Mono')
+config.line_height = 1.2
+
+local function apply_font_for_dpi(window)
+  local dpi = window:get_dimensions().dpi
+  local overrides = window:get_config_overrides() or {}
+  local font_size = nil
+  if dpi < 110 then
+    -- Size that renders Cozette at its native 13px (13.0 at 72, 9.75 at 96)
+    font_size = 13 * 72 / dpi
+  end
+  if overrides.font_size == font_size then
+    return
+  end
+  if font_size then
+    overrides.font_size = font_size
+    overrides.freetype_load_target = 'Light'
+    overrides.freetype_render_target = 'Light'
+    overrides.font = wezterm.font_with_fallback({
+      'Cozette',
+      { family = 'Symbols Nerd Font Mono', scale = 0.7 },
+    })
+  else
+    overrides.font_size = nil
+    overrides.freetype_load_target = nil
+    overrides.freetype_render_target = nil
+    overrides.font = nil
+  end
+  window:set_config_overrides(overrides)
 end
+
+wezterm.on('window-config-reloaded', apply_font_for_dpi)
+wezterm.on('window-resized', apply_font_for_dpi)
 
 config.window_decorations = 'RESIZE'
 config.use_fancy_tab_bar = false
