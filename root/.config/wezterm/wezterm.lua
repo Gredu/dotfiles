@@ -67,6 +67,7 @@ config.keys = {
 
   { key = 'v', mods = 'ALT', action = act.SplitHorizontal{ domain = 'CurrentPaneDomain' } },
   { key = 's', mods = 'ALT', action = act.SplitVertical{ domain = 'CurrentPaneDomain' } },
+  { key = 'w', mods = 'ALT', action = act.CloseCurrentPane{ confirm = true } },
 
   { key = 'o', mods = 'ALT', action = act.TogglePaneZoomState },
 
