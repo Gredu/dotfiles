@@ -104,6 +104,8 @@ alias cdps='cd ~/Projects/saashop/'
 alias cdpp='cd ~/Projects/personal/'
 
 export EDITOR='nvim'
+# Skip nvim's startup terminal queries (bg colour detection); terminal is always dark
+export NVIM_NOTTYFAST=1
 export BROWSER='qutebrowser'
 
 # bindkey -M vicmd '/' fzf-history-widget

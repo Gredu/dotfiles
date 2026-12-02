@@ -1,3 +1,6 @@
+-- Terminal is always dark; no auto-detection (disabled via $NVIM_NOTTYFAST in .zshrc)
+vim.o.background = "dark"
+
 -- Indentation
 local indent = 2
 vim.o.shiftwidth = indent
