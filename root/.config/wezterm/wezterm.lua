@@ -22,19 +22,23 @@ local function apply_font_for_dpi(window)
     -- Size that renders Cozette at its native 13px (13.0 at 72, 9.75 at 96)
     font_size = 13 * 72 / dpi
   end
-  if overrides.font_size == font_size then
+  if overrides.font_size == font_size
+    and overrides.line_height == (font_size and 1.0 or nil) then
     return
   end
   if font_size then
     overrides.font_size = font_size
+    overrides.line_height = 1.0
     overrides.freetype_load_target = 'Light'
     overrides.freetype_render_target = 'Light'
     overrides.font = wezterm.font_with_fallback({
       'Cozette',
       { family = 'Symbols Nerd Font Mono', scale = 0.7 },
+      'Noto Color Emoji', -- emojis Cozette doesn't have (e.g. in the gfai chat)
     })
   else
     overrides.font_size = nil
+    overrides.line_height = nil
     overrides.freetype_load_target = nil
     overrides.freetype_render_target = nil
     overrides.font = nil
@@ -90,6 +94,32 @@ config.keys = {
   { key = 'h', mods = 'SHIFT|ALT|CTRL|SUPER', action = act.AdjustPaneSize{ 'Left', 1 } },
 
   { key = 't', mods = 'ALT', action = act.SpawnTab 'CurrentPaneDomain' },
+
+  -- CTRL+Enter or SHIFT+Enter = line break in the gfai chat
+  -- (~/Projects/personal/gfai). The chat sets the user var gfai_chat=1 while
+  -- running; other apps get the normal key.
+  {
+    key = 'Enter',
+    mods = 'CTRL',
+    action = wezterm.action_callback(function(win, pane)
+      if pane:get_user_vars().gfai_chat == '1' then
+        win:perform_action(act.SendString '\x1b\r', pane)
+      else
+        win:perform_action(act.SendKey { key = 'Enter', mods = 'CTRL' }, pane)
+      end
+    end),
+  },
+  {
+    key = 'Enter',
+    mods = 'SHIFT',
+    action = wezterm.action_callback(function(win, pane)
+      if pane:get_user_vars().gfai_chat == '1' then
+        win:perform_action(act.SendString '\x1b\r', pane)
+      else
+        win:perform_action(act.SendKey { key = 'Enter', mods = 'SHIFT' }, pane)
+      end
+    end),
+  },
 
   -- Label every URL on screen; typing its label opens it in the default browser (like qutebrowser's f)
   {
