@@ -1,0 +1,10 @@
+#!/bin/sh
+# Runs after every `notmuch new`. Tags mail sent from any of your own addresses
+# as "sent", wherever the file lives (Sent, Archive, ...), so aerc's
+# Conversations view still finds a thread after the whole thing is archived.
+# Addresses are read from notmuch's config so none are written into this repo.
+query=$( { notmuch config get user.primary_email
+           notmuch config get user.other_email; } |
+         awk 'NF { printf "%sfrom:%s", (n++ ? " or " : ""), $0 }' )
+[ -n "$query" ] || exit 0
+notmuch tag +sent -- "not tag:sent and ($query)"
