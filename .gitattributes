@@ -1,3 +1,4 @@
 root/.config/aerc/accounts.conf filter=git-crypt diff=git-crypt
 root/.config/goimapnotify/goimapnotify.yaml filter=git-crypt diff=git-crypt
 root/.mbsyncrc filter=git-crypt diff=git-crypt
+root/.notmuch-config filter=git-crypt diff=git-crypt

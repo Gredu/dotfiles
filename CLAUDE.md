@@ -40,8 +40,8 @@ Wayland vs. X11, font availability, and the `uname` branch in the shell config.
 
 ## Secrets: git-crypt
 
-Three paths are transparently encrypted in git via git-crypt (see `.gitattributes`):
-`root/.mbsyncrc`, `root/.config/goimapnotify/goimapnotify.yaml`,
+Four paths are transparently encrypted in git via git-crypt (see `.gitattributes`):
+`root/.mbsyncrc`, `root/.notmuch-config`, `root/.config/goimapnotify/goimapnotify.yaml`,
 `root/.config/aerc/accounts.conf`. On a fresh clone run `git-crypt unlock`; verify state
 with `git-crypt status`. When adding a file that contains credentials, add a matching
 `filter=git-crypt diff=git-crypt` line to `.gitattributes` **before** committing it.
