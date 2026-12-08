@@ -220,7 +220,7 @@ fileviewer *.[1-8] gtbl %c | groff -Tascii -man | col -b
 " Source: https://wiki.archlinux.org/index.php/Vifm#Browse_images_in_current_directory_with_Feh
 filextype *.bmp,*.jpg,*.jpeg,*.png,*.gif,*.xpm,*.webp,*.tif,*.tiff,*.svg
         \ {View in nsxiv}
-        \ sh -c 'cd %d && files=$(find . -maxdepth 1 -iregex ".*\.\(bmp\|jpg\|jpeg\|png\|gif\|xpm\|webp\|tif\|tiff\|svg\)" -printf "%%P\n" | sort) && nsxiv -n "$(echo "$files" | grep -nx "%c" | cut -d: -f1)" $files' 2>/dev/null &,
+        \ bash -c 'cd -- "$1" || exit; shopt -s nocasematch; t=$2 n=1 i=0; shift 2; for f in *; do case $f in *.bmp|*.jpg|*.jpeg|*.png|*.gif|*.xpm|*.webp|*.tif|*.tiff|*.svg) i=$((i+1)); [ "$f" = "$t" ] && n=$i; set -- "$@" "$f";; esac; done; exec nsxiv -n "$n" -- "$@"' _ %d %c 2>/dev/null &,
 fileviewer *.bmp,*.jpg,*.jpeg,*.png,*.gif,*.xpm,*.webp,*.tif,*.tiff,*.svg
          \ chafa -f symbols -s %pwx%ph --animate=off %c
 
