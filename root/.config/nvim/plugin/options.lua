@@ -7,6 +7,8 @@ vim.o.shiftwidth = indent
 vim.o.tabstop = indent
 vim.o.expandtab = true
 vim.o.softtabstop = indent
+-- Keep 2-space indent in markdown (runtime ftplugin forces sw=4)
+vim.g.markdown_recommended_style = 0
 
 -- edge scroll
 local edgeScroll = 5
