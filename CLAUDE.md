@@ -49,8 +49,8 @@ with `git-crypt status`. When adding a file that contains credentials, add a mat
 
 Never write email addresses or mail domains into tracked, unencrypted files (this file
 included) — the repo is public. Name mail identities by organization only. The current
-set is Mahti, SaaShop, Comets (plus a personal Gmail); it is not fixed and will grow
-(e.g. Pilvi), so treat any such list here as examples, not an exhaustive enumeration.
+set is Mahti, SaaShop, Comets (plus a personal Gmail); it is not fixed and may change,
+so treat any such list here as examples, not an exhaustive enumeration.
 
 ## Common commands
 
@@ -111,7 +111,7 @@ A notmuch-centric CLI mail setup, wired together as:
 - **mbsync** (`.mbsyncrc`, encrypted) pulls IMAP → local Maildir at `~/.mail`.
 - **notmuch** (`.notmuch-config`) indexes `~/.mail`; new mail tagged `unread;inbox`.
   Several identities, keyed by organization: Mahti (primary), a personal Gmail account,
-  SaaShop, Comets — and the set grows over time (e.g. Pilvi may be added later).
+  SaaShop, Comets — and the set changes over time.
   `.notmuch-config` is the authoritative list.
 - **goimapnotify** (`.config/goimapnotify/goimapnotify.yaml`, encrypted) provides IMAP IDLE
   push, run as a systemd user service (`.config/systemd/user/goimapnotify.service`) on
